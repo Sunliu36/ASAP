@@ -4,7 +4,7 @@ Shao Yang Liu<sup>1</sup>, TzuYu Chuang<sup>2</sup>, Ching-Hsiang Chang<sup>1</s
 
 <sup>1</sup>National Tsing Hua University &nbsp; <sup>2</sup>National Yang Ming Chiao Tung University
 
-[Project page](https://sunliu36.github.io/ASAP/) | [Paper](docs/static/pdf/ASAP_preprint.pdf) | [Appendix](docs/static/pdf/ASAP_appendix.pdf) | [Video](docs/static/video/asap_overview.mp4)
+[Project page](https://sunliu36.github.io/ASAP/) | [Interactive demo](https://sunliu36.github.io/ASAP/#demo) | [Paper](docs/static/pdf/ASAP_preprint.pdf) | [Appendix](docs/static/pdf/ASAP_appendix.pdf) | [Video](docs/static/video/asap_overview.mp4)
 
 ![ASAP overview](docs/static/img/teaser.png)
 
@@ -36,6 +36,7 @@ Y ──► decoder frame (Eq. 2) ──► completion-aware decoder (PVCNN + 16
 | `configs/` | hyper-parameters of the paper (`model`, `decoder_init`, `decoder_train`, `completer_hpr`, `completer_sensor_aug`, `otr`, `eval`) and the held-out object lists (`splits/`) |
 | `checkpoints/asap_decoder.pt` | ASAP decoder weights (8 MB, `state_dict` only) |
 | `demo_data/` | 8 held-out ShapeNet views (one per category: airplane, car, chair, display, lamp, rifle, sofa, table) + `reference.csv` |
+| `docs/`, `scripts/web_demo/` | project page with the in-browser demo (ONNX networks, example frames) and the scripts that build it |
 | `third_party/superflex`, `third_party/PoinTr` | the parts of SuperFlex and PoinTr/AdaPoinTr used at run time, with their original `LICENSE` and a `NOTICE.md` listing what was taken and modified |
 
 **Completer weights.** The weights of the sensor-augmented AdaPoinTr completer (130 MB) are too large for the

@@ -1,0 +1,113 @@
+[
+ {
+  "id": "gn_s0150_0000",
+  "title": "Household items",
+  "scene": 150,
+  "ann": 0,
+  "camera": "RealSense D435",
+  "K": [
+   927.17,
+   927.37,
+   651.32,
+   349.62
+  ],
+  "depth_scale": 0.001,
+  "width": 1280,
+  "height": 720,
+  "default_object": 4,
+  "objects": [
+   4,
+   13,
+   14,
+   17,
+   24,
+   43,
+   55,
+   65,
+   66
+  ]
+ },
+ {
+  "id": "gn_s0168_0064",
+  "title": "Bowl and ice tray",
+  "scene": 168,
+  "ann": 64,
+  "camera": "RealSense D435",
+  "K": [
+   927.17,
+   927.37,
+   651.32,
+   349.62
+  ],
+  "depth_scale": 0.001,
+  "width": 1280,
+  "height": 720,
+  "default_object": 75,
+  "objects": [
+   29,
+   34,
+   46,
+   56,
+   73,
+   74,
+   75
+  ]
+ },
+ {
+  "id": "gn_s0170_0000",
+  "title": "Bowl and machine parts",
+  "scene": 170,
+  "ann": 0,
+  "camera": "RealSense D435",
+  "K": [
+   927.17,
+   927.37,
+   651.32,
+   349.62
+  ],
+  "depth_scale": 0.001,
+  "width": 1280,
+  "height": 720,
+  "default_object": 46,
+  "objects": [
+   29,
+   46,
+   73,
+   74,
+   79,
+   82,
+   83,
+   85,
+   86
+  ]
+ },
+ {
+  "id": "gn_s0130_0000",
+  "title": "Drill and bottles",
+  "scene": 130,
+  "ann": 0,
+  "camera": "RealSense D435",
+  "K": [
+   927.17,
+   927.37,
+   651.32,
+   349.62
+  ],
+  "depth_scale": 0.001,
+  "width": 1280,
+  "height": 720,
+  "default_object": 26,
+  "objects": [
+   4,
+   17,
+   26,
+   36,
+   51,
+   55,
+   60,
+   65,
+   66,
+   68
+  ]
+ }
+]
