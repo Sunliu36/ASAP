@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+
+# outputs of the demo, evaluation and training scripts
+outputs/
+runs/
+
+# large weights are distributed as GitHub Release assets
+checkpoints/asap_completer.pt

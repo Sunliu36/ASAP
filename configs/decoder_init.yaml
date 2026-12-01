@@ -1,0 +1,28 @@
+# Stage 1 of the decoder: the released SuperFlex DSQ checkpoint continued on complete inputs
+# (Supp. A.1, "Decoder initialization"). Recorded run: 19,160 steps.
+train:
+  seed: 0
+  epochs: 20
+  max_steps: null
+  batch_size: 32
+  lr: 0.0003            # Adam, OneCycleLR max learning rate
+  grad_clip: 10.0
+  n_iou: 32768          # occupancy queries per object
+  augment: true         # SuperFlex's geometric augmentation
+  normalize_input: false
+  num_workers: 6
+  log_every: 100
+  eval_every: 2000
+val:
+  objects: 512
+loss:
+  truncation: 0.05
+  leaky_relu: 0.1
+  temperature: 0.001
+  exist_thred: 24
+  w_sdf: 0.2
+  w_iou: 0.2
+  w_overlap: 5.0
+  w_sps: 1.26
+  w_ext: 0.02
+  w_full_surf: 0.0

@@ -1,0 +1,29 @@
+# Stage 2: completion-aware ASAP decoder (paper Sec. 3.4, Eq. 6; Supp. A.1 and A.7).
+train:
+  seed: 0
+  epochs: null
+  max_steps: 12000
+  batch_size: 32
+  lr: 0.0001            # Adam, OneCycleLR max learning rate
+  grad_clip: 10.0
+  n_iou: 16384          # occupancy queries per object
+  augment: true         # SuperFlex's geometric augmentation, shared by input, observation, surface, queries
+  normalize_input: true # decoder frame, Eq. 2
+  p_complete: 0.2       # complete surface as input with prob. 0.2, cached completion otherwise
+  num_workers: 6
+  log_every: 100
+  eval_every: 1000
+val:
+  bench: hpr
+  objects: 512          # validation objects; selection by validation IoU
+loss:                   # Eq. 6
+  truncation: 0.05      # delta of T_delta
+  leaky_relu: 0.1       # negative slope of LReLU in L_obs
+  temperature: 0.001    # sigmoid temperature of Eq. 5
+  exist_thred: 24       # existence target 1[m_i > 24]
+  w_sdf: 0.2            # L_obs
+  w_iou: 0.2            # L_IoU
+  w_overlap: 5.0        # L_overlap
+  w_sps: 1.26           # L_sparse
+  w_ext: 0.02           # L_exist
+  w_full_surf: 0.2      # L_full

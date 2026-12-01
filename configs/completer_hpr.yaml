@@ -1,0 +1,20 @@
+# Completer stage 1: HPR adaptation of the released AdaPoinTr-PCN weights (Supp. A.1, "Completion").
+# The selected checkpoint (epoch 23) produced the cached completions that train the decoder.
+train:
+  seed: 0
+  epochs: 25
+  batch: 16
+  lr: 0.0001
+  min_lr_frac: 0.01     # cosine decay to 1% of lr
+  warmup: 200
+  weight_decay: 0.0005
+  grad_clip: 10.0
+  p_occluder: 0.5
+  p_tt: 0.0             # regular-camera views only
+  p_inj: 0.0
+  p_dens: 0.0
+  aug_rot: 0
+  workers: 4
+  log_every: 100
+  val_sets: [hpr]
+  select: [hpr]

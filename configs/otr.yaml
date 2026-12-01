@@ -1,0 +1,12 @@
+# Observation-constrained test-time refinement (paper Sec. 3.5, Eq. 7-8; Supp. A.8).
+# The keep weight (w_keep) was selected on validation F-score + hidden recall.
+steps: 60          # Adam steps on the slot features q
+lr: 0.005
+w_obs: 1.0         # surface term  E_p |T_0.05(d~_q(p))|
+w_free: 3.0        # free-space term  E_F [0.005 - d~_q(x)]_+
+w_prior: 0.1       # feature prior  (1/16) sum_i ||q_i - q0_i||^2
+w_keep: 1.0        # hidden-space BCE against the FF occupancy
+margin: 0.005      # free-space margin
+n_free: 2048       # 4 x the number of rays drawn per step (up to 512 rays)
+trunc: 0.05        # delta of T_delta
+keep_tau: 0.01     # temperature of the occupancy logits -d~/0.01

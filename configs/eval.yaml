@@ -1,0 +1,8 @@
+# Synthetic benchmark protocol (paper Sec. 4.1; Supp. B.2).
+bench: hpr          # single-view hidden-point-removal views (scripts/prepare_views.py benchmark)
+objects: 1000       # held-out ShapeNet test objects (disjoint from the 1,000 development-test objects)
+batch_size: 16
+num_workers: 4
+mc_res: 128         # marching-cubes grid over [-0.55, 0.55]^3, endpoint inclusive
+f_tau: 0.01         # F-score threshold (asap/metrics.py F_TAU)
+hidden_dist: 0.02   # hidden reference points: farther than this from the observation (asap/metrics.py)

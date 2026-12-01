@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASAP Project Page</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="ASAP: High-Fidelity Amodal Shape Abstraction into Compact Primitive Representations from Single-View Point Clouds">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column (text 720px) with wider figure bands (1080px); the story runs problem -> idea -> evidence -> use. */
+/* Single light look on purpose: white page in every viewer theme, like the paper figures it carries. */
+:root {
+  --bg: #ffffff;
+  --surface: #f7f8fa;
+  --ink: #15191e;
+  --muted: #5a6470;
+  --line: #e2e5e9;
+  --accent: #1f5bd0;        /* ASAP */
+  --accent-soft: #e9f0fd;
+  --base: #9aa3ad;          /* baselines in charts */
+  --warn: #b4571b;          /* optimization-based / cost */
+  --fig-bg: #ffffff;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.65; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.text { max-width: 720px; margin-left: auto; margin-right: auto; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(1.7rem, 4.2vw, 2.7rem); font-weight: 700; letter-spacing: -0.01em; }
+h1 .name { color: var(--accent); }
+h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 600; }
+h3 { font-size: 1.12rem; font-weight: 600; }
+p { margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 1rem; }
+section { padding-block: 2.6rem; border-top: 1px solid var(--line); }
+section > .wrap { display: flex; flex-direction: column; gap: 1.4rem; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* header */
+header.hero { padding-block: 3rem 2.2rem; text-align: center; }
+header.hero .wrap { display: flex; flex-direction: column; gap: 1.2rem; align-items: center; }
+.authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.3rem; font-size: 1.05rem; font-weight: 500; }
+.authors sup, .affil sup { color: var(--accent); font-weight: 600; }
+.affil { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.5rem; color: var(--muted); font-size: 0.95rem; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 1.1rem; border-radius: 999px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 0.95rem; border: 1px solid var(--ink); }
+.btn:hover { background: var(--accent); border-color: var(--accent); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+.btn svg { width: 1.05em; height: 1.05em; fill: currentColor; }
+.tldr { font-size: 1.1rem; max-width: 760px; color: var(--ink); }
+
+/* figures */
+figure { margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+figure .frame { background: var(--fig-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow: hidden; }
+figure img, figure video { display: block; width: 100%; height: auto; max-width: 100%; border-radius: 4px; }
+figure video { background: #000; }
+figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.5; max-width: 820px; margin: 0 auto; }
+figcaption b { color: var(--ink); }
+.narrow { max-width: 760px; margin-left: auto; margin-right: auto; width: 100%; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; align-items: start; }
+.two > * { min-width: 0; }
+
+/* key numbers */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.fact { padding: 1rem 1.1rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; }
+.fact .v { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.fact .k { color: var(--muted); font-size: 0.88rem; line-height: 1.4; margin-top: 0.3rem; }
+
+/* steps */
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; counter-reset: step; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+.step::before { counter-increment: step; content: "Step " counter(step); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.step.opt::before { content: "Optional step " counter(step); }
+.step p { font-size: 0.95rem; color: var(--muted); }
+
+/* dilemma */
+.versus { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+.card p { font-size: 0.95rem; }
+.drop { font-family: var(--font-mono); font-size: 0.86rem; color: var(--muted); display: flex; flex-direction: column; gap: 0.25rem; }
+.drop b { color: var(--warn); font-weight: 600; }
+
+/* charts */
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; display: flex; flex-direction: column; gap: 1rem; }
+.chart-head { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: baseline; justify-content: space-between; }
+.chart-head .sub { color: var(--muted); font-size: 0.88rem; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.seg button { font: inherit; font-size: 0.82rem; padding: 0.3rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.bars { display: flex; flex-direction: column; gap: 0.55rem; }
+.bar-row { display: grid; grid-template-columns: minmax(120px, 230px) 1fr; gap: 0.8rem; align-items: center; }
+.bar-row .lab { font-size: 0.9rem; line-height: 1.3; min-width: 0; }
+.bar-row .lab small { display: block; color: var(--muted); font-size: 0.78rem; }
+.track { position: relative; height: 26px; background: transparent; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--base); border-radius: 3px; transition: width 0.45s ease; min-width: 2px; }
+.bar-row.us .fill { background: var(--accent); }
+.bar-row.us .lab { font-weight: 700; }
+.val { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 0.82rem; font-variant-numeric: tabular-nums; padding-left: 8px; transition: left 0.45s ease; white-space: nowrap; }
+.note { color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) { .fill, .val { transition: none; } }
+svg.plot { width: 100%; height: auto; display: block; }
+svg.plot .grid { stroke: var(--line); stroke-width: 1; }
+svg.plot .tick { fill: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+svg.plot .axis { fill: var(--muted); font-family: var(--font-body); font-size: 13px; }
+svg.plot .pt { fill: var(--base); fill-opacity: 0.55; stroke: var(--base); stroke-width: 1.5; }
+svg.plot .pt.us { fill: var(--accent); fill-opacity: 0.6; stroke: var(--accent); }
+svg.plot .pt.opt { fill: var(--warn); fill-opacity: 0.4; stroke: var(--warn); }
+svg.plot .lbl { fill: var(--ink); font-family: var(--font-body); font-size: 13.5px; font-weight: 600; }
+svg.plot .lbl2 { fill: var(--muted); font-family: var(--font-mono); font-size: 11.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.84rem; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+
+/* tables */
+.tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.5rem 0.8rem; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--line); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+tr.us td { background: var(--accent-soft); font-weight: 600; }
+td.best { font-weight: 700; color: var(--accent); }
+caption { caption-side: top; text-align: left; padding: 0.7rem 0.8rem; color: var(--muted); font-size: 0.86rem; border-bottom: 1px solid var(--line); }
+
+/* bibtex */
+.bib { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.bib pre { margin: 0; padding: 1.1rem 1.2rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.82rem; line-height: 1.55; }
+.bib button { position: absolute; top: 0.6rem; right: 0.6rem; font: inherit; font-size: 0.8rem; padding: 0.25rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+footer { border-top: 1px solid var(--line); padding-block: 1.6rem 2.4rem; color: var(--muted); font-size: 0.86rem; text-align: center; }
+nav.toc { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.1rem; font-size: 0.88rem; }
+nav.toc a { color: var(--muted); text-decoration: none; }
+nav.toc a:hover { color: var(--accent); }
+
+/* motion: everything rests fully visible; animations only play toward that state */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.btn { transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+.card, .step { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+svg.plot .pt { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .btn:hover { transform: translateY(-2px); }
+  .card:hover, .step:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(21, 25, 30, 0.08); border-color: var(--accent); }
+  header.hero .wrap > * { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  header.hero .wrap > *:nth-child(2) { animation-delay: 0.08s; }
+  header.hero .wrap > *:nth-child(3) { animation-delay: 0.14s; }
+  header.hero .wrap > *:nth-child(4) { animation-delay: 0.2s; }
+  header.hero .wrap > *:nth-child(5) { animation-delay: 0.26s; }
+  header.hero .wrap > *:nth-child(6) { animation-delay: 0.32s; }
+  #teaser figure, #teaser .facts { animation: rise 0.8s 0.36s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @supports (animation-timeline: view()) {
+    section:not(#teaser) figure, .card, .step, .chart, .tablebox, .bib {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1><span class="name">ASAP</span>: High-Fidelity Amodal Shape Abstraction into Compact Primitive Representations from Single-View Point Clouds</h1>
+    <div class="authors">
+      <span>Shao Yang Liu<sup>1</sup></span>
+      <span>TzuYu Chuang<sup>2</sup></span>
+      <span>Ching-Hsiang Chang<sup>1</sup></span>
+      <span>YuanFu Yang<sup>2</sup></span>
+      <span>Min Sun<sup>1</sup></span>
+    </div>
+    <div class="affil">
+      <span><sup>1</sup>National Tsing Hua University</span>
+      <span><sup>2</sup>National Yang Ming Chiao Tung University</span>
+    </div>
+    <div class="links">
+      <a class="btn" href="static/pdf/ASAP_preprint.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6zM13 3.5V9h5.5z"/></svg>Paper</a>
+      <a class="btn" href="static/pdf/ASAP_appendix.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l6 6v14H6zM13 3.5V9h5.5z"/></svg>Appendix</a>
+      <a class="btn" href="https://github.com/Sunliu36/ASAP" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.090.39-1.98 1.03-2.68-.1-.25-.45-1.270.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Code</a>
+      <a class="btn ghost" href="#video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video</a>
+      <a class="btn ghost" href="#bibtex">BibTeX</a>
+    </div>
+    <p class="tldr">One depth view shows only one side of an object. ASAP completes the hidden side first, then abstracts the full shape into about five analytic solids in a single 77&nbsp;ms forward pass.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#abstract">Abstract</a><a href="#problem">Problem</a><a href="#method">Method</a><a href="#results">Results</a><a href="#applications">Applications</a><a href="#bibtex">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<section id="teaser" style="border-top:0; padding-top:0">
+  <div class="wrap">
+    <figure>
+      <div class="frame"><img src="static/img/teaser.png" alt="Left: learning-based decomposers guess the unseen side in one pass, optimization-based fitting is slow and degrades on partial points. Right: ASAP completes the unseen shape, then abstracts it into at most 16 analytic solids." width="2400"></div>
+      <figcaption><b>Overview.</b> Learning-based decomposers run in one pass but must guess the unseen side, while optimization-based fitting is slow and degrades on partial points (left). ASAP completes the unseen shape before abstracting it into at most 16 analytic solids at interactive speed (right), with optional refinement against the observed surface and free space.</figcaption>
+    </figure>
+    <div class="facts">
+      <div class="fact"><div class="v" data-num="65.8" data-dp="1" data-suffix="%">65.8%</div><div class="k">volumetric IoU from raw single-view ShapeNet scans, best of the evaluated feed-forward decomposers</div></div>
+      <div class="fact"><div class="v" data-num="5.3" data-dp="1" data-suffix="">5.3</div><div class="k">deformable superquadrics per object on average, out of at most 16 slots</div></div>
+      <div class="fact"><div class="v" data-num="77.1" data-dp="1" data-suffix=" ms">77.1 ms</div><div class="k">per object for completion and abstraction on one RTX 3090</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap">
+    <div class="text stack">
+      <span class="eyebrow">Video</span>
+      <h2>The paper in five minutes</h2>
+    </div>
+    <figure class="narrow" style="max-width:960px">
+      <div class="frame" style="padding:0"><video controls preload="metadata" playsinline poster="static/img/video_poster.jpg" src="static/video/asap_overview.mp4" style="border-radius:9px"></video></div>
+      <figcaption>Narrated overview with subtitles (4:49). It covers the problem, the complete-then-abstract idea, the method, the comparisons, and the two robotic applications.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="abstract">
+  <div class="wrap">
+    <div class="text stack">
+      <span class="eyebrow">Abstract</span>
+      <p>Primitive decomposition represents an object as a few explicit solids that planners, simulators, and editors can query directly. Recovering these solids from a single depth view forces a trade-off. Learning-based decomposers predict primitives in one fast pass but must guess the unseen side, so their fidelity drops on partial input. Optimization-based fitting reaches higher fidelity but iterates slowly per object and degrades when it sees only a partial point cloud.</p>
+      <p>We present <b>ASAP</b>, which performs amodal abstraction by completing the hidden shape before deciding how to represent it. A learned completer infers the full object from the partial view. A completion-aware decoder, trained on imperfect predicted completions rather than clean shapes, abstracts this estimate into a compact union of deformable superquadrics in a single forward pass. An optional refinement in the decoder's slot space reconciles the solids with the observed surface and free space without changing the primitive set.</p>
+      <p>On partial ShapeNet views, ASAP achieves state-of-the-art fidelity among the evaluated feed-forward decomposers with a handful of primitives at interactive speed. We further confirm that the solids serve downstream robotic tasks. Their analytic union acts as mesh-free collision geometry for screening grasps, and in physics-based simulation, grasps planned with them lift more objects cleanly than grasps from a prior primitive-based grasping method.</p>
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="text stack">
+      <span class="eyebrow">Problem</span>
+      <h2>A single view hides more than half of the object</h2>
+      <p>A robot that grasps an object seen by one depth camera must check the gripper's approach against the whole object, including the side the camera never saw. Unions of superquadric primitives are a natural target: each primitive is a closed solid with an analytic inside-outside test, so collision checking, grasp synthesis, and editing work on a few parameters per part instead of a dense mesh.</p>
+      <p>The difficulty is the input. In the median view of our ShapeNet benchmark, <b>56.3% of the complete surface is hidden</b> from the camera. Existing decomposers trade speed against fidelity on such views.</p>
+    </div>
+    <div class="versus">
+      <div class="card">
+        <h3>Learning-based decomposers</h3>
+        <p>One forward pass maps points to primitives, so a single network must infer the hidden shape and choose compact primitives at once.</p>
+        <div class="drop">
+          <span>SuperFlex, released &rarr; <b>40.3% IoU</b> on raw views</span>
+          <span>SuperDec, released &rarr; <b>20.6% IoU</b> on raw views</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Optimization-based fitting</h3>
+        <p>Per-object search reaches high fidelity on complete shapes, but the cost grows with the iteration count and the single-view objective has no term for the hidden side.</p>
+        <div class="drop">
+          <span>ResFit: 70.1% on a completion &rarr; <b>31.5%</b> on the raw view, 502.5 s per object</span>
+          <span>EMS: 51.7% on a completion &rarr; <b>36.2%</b> on the raw view</span>
+        </div>
+      </div>
+    </div>
+    <p class="text note">Raw-view numbers for the learning-based methods are from the 1,000-view benchmark. The ResFit and EMS numbers are from 130 class-balanced views (Appendix C.7).</p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="text stack">
+      <span class="eyebrow">Method</span>
+      <h2>Complete first, then abstract</h2>
+      <p>Point completion networks infer hidden geometry from a single view but return points without solid structure. Completing first already lifts released SuperFlex from 40.3% to 62.9% IoU, yet a decomposer trained on clean shapes still takes completion errors for true geometry. ASAP therefore pairs the completer with a decoder that is trained for exactly this input.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Complete the hidden shape</h3><p>A point completer (AdaPoinTr, trained with sensor augmentation) maps the partial observation <i>P</i> to a full point set <i>Y</i>, in a frame computed from the observation alone.</p></div>
+      <div class="step"><h3>Abstract with a completion-aware decoder</h3><p>The decoder is trained mostly on predicted completions. It maps <i>Y</i> to 16 slot features and decodes them into superquadrics with tapering and bending. Each slot also predicts whether its primitive exists.</p></div>
+      <div class="step opt"><h3>Refine against the observation</h3><p>Observation-constrained test-time refinement (OTR) updates only the slot features for 60 steps. It pulls the solids onto the observed surface and out of observed free space, and never adds or removes a primitive.</p></div>
+    </div>
+    <figure>
+      <div class="frame"><img src="static/img/method.png" alt="ASAP pipeline: completer maps partial points P to completion Y, the completion-aware decoder maps Y to slot features q and a union of at most 16 deformable superquadrics. Insets show the two frames, the parameter head, and the refinement along observed rays." width="2400"></div>
+      <figcaption><b>Pipeline of ASAP.</b> The completer maps partial <i>P</i> to completion <i>Y</i>, and the completion-aware decoder maps <i>Y</i> to slots <i>q</i> and a union of at most 16 deformable superquadrics. (a) Frames. (b) Parameter head. (c) OTR edits only <i>q</i> along observed rays.</figcaption>
+    </figure>
+    <div class="two">
+      <figure>
+        <div class="frame" style="padding:0"><video autoplay muted loop playsinline controls preload="metadata" src="static/video/clip_idea.mp4"></video></div>
+        <figcaption><b>From partial view to closed solids.</b> The completion supplies the unseen side, and the decoder returns a closed analytic union that covers it.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame" style="padding:0"><video autoplay muted loop playsinline controls preload="metadata" src="static/video/clip_otr.mp4"></video></div>
+        <figcaption><b>Optional refinement (OTR).</b> Slot-space updates move the solids toward the observed surface and out of the space the sensor saw through. No complete shape is needed.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="text stack">
+      <span class="eyebrow">Results</span>
+      <h2>Best fidelity among feed-forward decomposers</h2>
+      <p>Every method receives the same 1,000 raw partial ShapeNet views. ASAP leads all four fidelity metrics while using about five primitives. Switch the metric to compare.</p>
+    </div>
+    <div class="chart" id="chart-t1">
+      <div class="chart-head">
+        <div><h3 id="t1-title">Volumetric IoU (%)</h3><div class="sub" id="t1-sub">Higher is better. 1,000 raw partial ShapeNet views.</div></div>
+        <div class="seg" role="group" aria-label="Metric">
+          <button id="m-iou" aria-pressed="true" data-m="iou">IoU</button>
+          <button id="m-cd" aria-pressed="false" data-m="cd">CD-L1</button>
+          <button id="m-f" aria-pressed="false" data-m="f">Surface F</button>
+          <button id="m-hf" aria-pressed="false" data-m="hf">Hidden F</button>
+          <button id="m-n" aria-pressed="false" data-m="n">Primitives</button>
+        </div>
+      </div>
+      <div class="bars" id="t1-bars"></div>
+      <p class="note">SuperFlex fine-tuning runs 48,000 steps on partial views. UniCo surface metrics (CD-L1 and both F-scores) cover its 565 completed fits. F-scores use a 0.01 threshold. Hidden F scores only the surface the camera did not see.</p>
+    </div>
+
+    <figure>
+      <div class="frame"><img src="static/img/qualitative.png" alt="Qualitative comparison on five ShapeNet views: airplane, chair, table, display, bench, for all compared methods with IoU and primitive count per tile." width="2400"></div>
+      <figcaption><b>Qualitative comparison.</b> Five ShapeNet views. All methods share our AdaPoinTr completions, and tiles give IoU | primitive count. ResFit or EMS is more accurate on the airplane, chair, and display. No OTR is applied.</figcaption>
+    </figure>
+
+    <figure class="narrow" style="max-width:900px">
+      <div class="frame"><img src="static/img/analysis.png" alt="Three panels: mean IoU per class, IoU by hidden-surface-fraction quintile, and mean primitive counts." width="1400"></div>
+      <figcaption><b>Per-object analysis</b> on 1,000 ShapeNet views with a shared completion and released baseline decoders. (a) Mean IoU per class. (b) IoU by hidden surface fraction quintile, labeled with ASAP's gain over SuperFlex. (c) Mean primitive counts with per-object quartile whiskers.</figcaption>
+    </figure>
+
+    <div class="text stack">
+      <h2>Close to optimization quality at a fraction of the time</h2>
+      <p>Optimization-based fitting needs a complete shape, so here every method fits the same predicted completions (130 ShapeNet views). Feed-forward ASAP is 8 to about 6,500 times faster than EMS and ResFit and uses 2.6 to 3.1 times fewer primitives. It exceeds EMS in IoU and trails ResFit by under four points.</p>
+    </div>
+    <div class="chart">
+      <div class="chart-head">
+        <div><h3>Fidelity against time per object</h3><div class="sub">Shared completions, 130 ShapeNet views. Circle area grows with the mean primitive count.</div></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>ASAP (ours)</span><span><i style="background:var(--warn)"></i>Optimization-based</span></div>
+      </div>
+      <svg class="plot" id="plot-t2" viewBox="0 0 760 400" role="img" aria-label="Scatter plot of IoU against time per object on a log axis. ASAP 66.1 percent at 0.077 seconds, ASAP plus OTR 68.1 percent at 3.1 seconds, EMS 51.7 percent at 0.61 seconds, ResFit 70.1 percent at 502.5 seconds."></svg>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th>Method</th><th>IoU % &uarr;</th><th>CD-L1 &times;10&sup2; &darr;</th><th>F % &uarr;</th><th>Hidden F % &uarr;</th><th>Primitives &darr;</th><th>Time (s) &darr;</th></tr></thead>
+          <tbody>
+            <tr><td>EMS</td><td>51.69</td><td>2.936</td><td>31.30</td><td>28.99</td><td>11.47</td><td>0.613</td></tr>
+            <tr><td>ResFit</td><td class="best">70.08</td><td class="best">1.801</td><td class="best">45.06</td><td class="best">42.56</td><td>13.65</td><td>502.5</td></tr>
+            <tr class="us"><td>ASAP</td><td>66.14</td><td>1.994</td><td>34.84</td><td>36.70</td><td class="best">4.43</td><td class="best">0.077</td></tr>
+            <tr class="us"><td>ASAP + OTR</td><td>68.05</td><td>1.880</td><td>39.46</td><td>36.78</td><td class="best">4.43</td><td>3.124</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Times are full routes on the shared completion, with the network stages on one RTX 3090. EMS runs on one CPU thread. The ResFit time includes completion, meshing, and fitting.</p>
+    </div>
+
+    <div class="text stack">
+      <h2>Beyond canonical ShapeNet views</h2>
+      <p>The ranking holds under random yaw and on scanned real objects. On real depth sensors the result depends on the sensor. With refinement, ASAP is on par with the best baseline on RealSense views, while Kinect views remain difficult and a directly fine-tuned decomposer is best there.</p>
+    </div>
+    <figure class="narrow" style="max-width:900px">
+      <div class="frame"><img src="static/img/crossdomain.png" alt="Kernel density estimates of per-view IoU for SuperDec, EMS, SuperFlex, ASAP, and ASAP plus OTR across ShapeNet canonical, yaw, scanned objects, and GraspNet RealSense and Kinect." width="1800"></div>
+      <figcaption><b>Cross-domain generalization.</b> IoU as a fraction, with shared AdaPoinTr completions and OTR on ASAP only. Each cell is a kernel density estimate over the same views. Dark lines and numbers give means.</figcaption>
+    </figure>
+
+    <div class="text stack">
+      <h3>What each part contributes</h3>
+      <p>Removing completion, sensor augmentation, or the completion-aware decoder lowers IoU under yaw and on RealSense (RS). Kinect (KN) is the exception, where the directly fine-tuned decomposer stays ahead.</p>
+    </div>
+    <div class="tablebox narrow" style="max-width:900px">
+      <table>
+        <caption>Ablations on ShapeNet and GraspNet, IoU as a fraction.</caption>
+        <thead><tr><th>Completer, init.</th><th>Sensor aug.</th><th>Decoder / refinement</th><th>Canon.</th><th>Yaw</th><th>RS</th><th>KN</th></tr></thead>
+        <tbody>
+          <tr><td>None</td><td>yes</td><td>SuperFlex, fine-tuned</td><td>.547</td><td>.506</td><td>.412</td><td class="best">.418</td></tr>
+          <tr><td>AdaPoinTr, HPR</td><td>yes</td><td>SuperFlex, released</td><td>.625</td><td>.554</td><td>.458</td><td>.320</td></tr>
+          <tr><td>AdaPoinTr, HPR</td><td>no</td><td>ASAP</td><td>.670</td><td>.448</td><td>.368</td><td>.308</td></tr>
+          <tr><td>AdaPoinTr, PCN</td><td>yes</td><td>ASAP</td><td>.636</td><td>.563</td><td>.494</td><td>.383</td></tr>
+          <tr><td>SIMECO, PCN</td><td>yes</td><td>ASAP</td><td>.575</td><td>.561</td><td>.487</td><td>.386</td></tr>
+          <tr class="us"><td>AdaPoinTr, HPR</td><td>yes</td><td>ASAP</td><td>.655</td><td>.591</td><td>.485</td><td>.369</td></tr>
+          <tr class="us"><td>AdaPoinTr, HPR</td><td>yes</td><td>ASAP + OTR</td><td class="best">.675</td><td class="best">.615</td><td class="best">.499</td><td>.363</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="applications">
+  <div class="wrap">
+    <div class="text stack">
+      <span class="eyebrow">Applications</span>
+      <h2>Analytic solids a robot can use directly</h2>
+      <p>Each ASAP primitive has a closed-form inside-outside test, so the union works as collision geometry without meshing. We test it in two grasping settings on GraspNet scenes.</p>
+    </div>
+
+    <div class="text stack">
+      <h3>Mesh-free collision geometry for screening grasps</h3>
+      <p>Grasp detectors check their proposals only against the observed points. Screening the proposals with ASAP solids catches grippers that would enter the unseen side of an object. Building the proxy takes 0.64 s per frame, against 829 s for a CoACD convex decomposition of the same completions. ASAP blocks fewer collision-free grasps than CoACD, and it lets more colliding grasps through.</p>
+    </div>
+    <div class="two">
+      <figure>
+        <div class="frame"><img src="static/img/app_coacd.png" alt="One GraspNet RealSense frame: ASAP builds 24 primitives in 0.36 seconds, CoACD builds 596 convex hulls in 871 seconds from the same completions." width="2000"></div>
+        <figcaption><b>Collision proxies</b> for one GraspNet RealSense frame. ASAP builds 24 primitives in 0.36 s on one RTX 3090. CoACD builds 596 convex hulls from the same completions in 871 s, almost all on one CPU thread.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame" style="padding:0"><video autoplay muted loop playsinline controls preload="metadata" src="static/video/clip_collision.mp4"></video></div>
+        <figcaption><b>Screening proposals.</b> A proposal that touches no observed point is blocked because its gripper volume enters a solid that ASAP predicts for the unseen side. Executed anyway in simulation, it pushes the object before closing.</figcaption>
+      </figure>
+    </div>
+    <div class="tablebox narrow" style="max-width:900px">
+      <table>
+        <caption>Collision proxies built from one completion (1,494 objects). Rates in percent, lower is better.</caption>
+        <thead><tr><th>Proxy</th><th>Build (s)</th><th>Miss, EconomicGrasp</th><th>False block, EconomicGrasp</th><th>Miss, RNGNet</th><th>False block, RNGNet</th></tr></thead>
+        <tbody>
+          <tr class="us"><td>ASAP</td><td class="best">0.64</td><td>63.3</td><td class="best">7.1</td><td>62.1</td><td class="best">7.9</td></tr>
+          <tr><td>CoACD</td><td>829</td><td class="best">50.3</td><td>9.9</td><td class="best">44.9</td><td>11.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text stack">
+      <h3>Grasp planning in physics simulation</h3>
+      <p>We plan grasps on the predicted solids and execute them in simulation with the same observation and the same grasp sampler as DSQNet, a prior primitive-based grasping method. Grasps planned on ASAP solids lift more objects cleanly and collide less often during the approach.</p>
+    </div>
+    <div class="two">
+      <figure>
+        <div class="frame"><img src="static/img/app_rollout.png" alt="Grasping a bowl from a RealSense view. DSQNet fills the bowl and its grasp pushes it. ASAP recovers the rim and lifts it." width="2000"></div>
+        <figcaption><b>Grasping a RealSense bowl.</b> DSQNet fills the bowl, and its grasp moves it 46 mm before closing. ASAP recovers the rim and lifts it cleanly.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame" style="padding:0"><video autoplay muted loop playsinline controls preload="metadata" src="static/video/clip_grasp.mp4"></video></div>
+        <figcaption><b>Simulated rollouts.</b> Top grasps from each method executed in physics simulation.</figcaption>
+      </figure>
+    </div>
+    <div class="chart narrow" style="max-width:900px">
+      <div class="chart-head"><div><h3>Top grasps on 2,974 objects</h3><div class="sub">Clean lifts use all objects. Collision rates cover executed grasps only.</div></div></div>
+      <div class="two">
+        <div class="stack" style="gap:0.5rem">
+          <div class="note">Clean lift (%), higher is better</div>
+          <div class="bars" id="g-lift"></div>
+        </div>
+        <div class="stack" style="gap:0.5rem">
+          <div class="note">Approach collision (%), lower is better</div>
+          <div class="bars" id="g-col"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="wrap">
+    <div class="text stack">
+      <span class="eyebrow">Citation</span>
+      <h2>BibTeX</h2>
+      <div class="bib">
+        <button id="copy-bib" type="button">Copy</button>
+<pre id="bib-text">@misc{liu2026asap,
+  title  = {ASAP: High-Fidelity Amodal Shape Abstraction into Compact
+            Primitive Representations from Single-View Point Clouds},
+  author = {Liu, Shao Yang and Chuang, TzuYu and Chang, Ching-Hsiang
+            and Yang, YuanFu and Sun, Min},
+  year   = {2026},
+  note   = {Preprint}
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">ASAP project page. National Tsing Hua University and National Yang Ming Chiao Tung University.</div>
+</footer>
+
+<script>
+(function () {
+  // Table 1: 1,000 raw partial ShapeNet views.
+  var rows = [
+    { name: "SuperFlex", sub: "released", iou: 40.30, cd: 3.585, f: 16.64, hf: 14.18, n: 3.90 },
+    { name: "SuperFlex", sub: "fine-tuned on partial views", iou: 57.52, cd: 2.516, f: 27.68, hf: 28.51, n: 4.74 },
+    { name: "SuperDec", sub: "released", iou: 20.56, cd: 4.291, f: 17.84, hf: 8.12, n: 4.93 },
+    { name: "UniCo", sub: "released", iou: 17.25, cd: 5.208, f: 19.34, hf: 9.71, n: 14.60 },
+    { name: "ASAP", sub: "ours", iou: 65.83, cd: 1.882, f: 36.06, hf: 39.56, n: 5.32, us: true }
+  ];
+  var metrics = {
+    iou: { title: "Volumetric IoU (%)", sub: "Higher is better. 1,000 raw partial ShapeNet views.", max: 70, dp: 2 },
+    cd:  { title: "Chamfer distance, CD-L1 (×10²)", sub: "Lower is better. 1,000 raw partial ShapeNet views.", max: 5.6, dp: 3 },
+    f:   { title: "Surface F-score at 0.01 (%)", sub: "Higher is better. 1,000 raw partial ShapeNet views.", max: 40, dp: 2 },
+    hf:  { title: "Hidden-surface F-score at 0.01 (%)", sub: "Higher is better. Scores only the surface the camera did not see.", max: 42, dp: 2 },
+    n:   { title: "Mean number of primitives", sub: "Lower is more compact. Each method may use at most 16.", max: 16, dp: 2 }
+  };
+  function buildBars(host, data, key, max, dp) {
+    host.innerHTML = "";
+    data.forEach(function (r) {
+      var row = document.createElement("div");
+      row.className = "bar-row" + (r.us ? " us" : "");
+      var lab = document.createElement("div"); lab.className = "lab";
+      lab.textContent = r.name;
+      if (r.sub) { var s = document.createElement("small"); s.textContent = r.sub; lab.appendChild(s); }
+      var track = document.createElement("div"); track.className = "track";
+      var fill = document.createElement("div"); fill.className = "fill";
+      var val = document.createElement("span"); val.className = "val";
+      var pct = Math.min(86, r[key] / max * 86);
+      fill.style.width = pct + "%"; val.style.left = pct + "%";
+      val.textContent = r[key].toFixed(dp);
+      track.appendChild(fill); track.appendChild(val);
+      row.appendChild(lab); row.appendChild(track); host.appendChild(row);
+    });
+  }
+  var host = document.getElementById("t1-bars");
+  function show(m) {
+    var d = metrics[m];
+    document.getElementById("t1-title").textContent = d.title;
+    document.getElementById("t1-sub").textContent = d.sub;
+    buildBars(host, rows, m, d.max, d.dp);
+    Array.prototype.forEach.call(document.querySelectorAll("#chart-t1 .seg button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-m") === m ? "true" : "false");
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#chart-t1 .seg button"), function (b) {
+    b.addEventListener("click", function () { show(b.getAttribute("data-m")); });
+  });
+  show("iou");
+
+  // Table 4b: grasp poses.
+  var grasp = [
+    { name: "DSQNet", lift: 16.6, col: 73.8 },
+    { name: "ASAP", sub: "ours", lift: 21.1, col: 62.1, us: true }
+  ];
+  buildBars(document.getElementById("g-lift"), grasp, "lift", 25, 1);
+  buildBars(document.getElementById("g-col"), grasp, "col", 80, 1);
+
+  // Table 2: IoU against time (log axis).
+  var svg = document.getElementById("plot-t2");
+  var NS = "http://www.w3.org/2000/svg";
+  var L = 62, R = 730, T = 24, B = 340;
+  var x0 = Math.log10(0.03), x1 = Math.log10(2000), y0 = 45, y1 = 75;
+  function X(t) { return L + (Math.log10(t) - x0) / (x1 - x0) * (R - L); }
+  function Y(v) { return B - (v - y0) / (y1 - y0) * (B - T); }
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    svg.appendChild(e); return e;
+  }
+  [50, 55, 60, 65, 70, 75].forEach(function (v) {
+    el("line", { x1: L, x2: R, y1: Y(v), y2: Y(v), class: "grid" });
+    el("text", { x: L - 10, y: Y(v) + 4, "text-anchor": "end", class: "tick" }, v);
+  });
+  [[0.1, "0.1 s"], [1, "1 s"], [10, "10 s"], [100, "100 s"], [1000, "1,000 s"]].forEach(function (t) {
+    el("line", { x1: X(t[0]), x2: X(t[0]), y1: T, y2: B, class: "grid" });
+    el("text", { x: X(t[0]), y: B + 20, "text-anchor": "middle", class: "tick" }, t[1]);
+  });
+  el("text", { x: (L + R) / 2, y: B + 46, "text-anchor": "middle", class: "axis" }, "Time per object (log scale)");
+  el("text", { x: 16, y: (T + B) / 2, "text-anchor": "middle", class: "axis", transform: "rotate(-90 16 " + (T + B) / 2 + ")" }, "IoU (%)");
+  var pts = [
+    { n: "EMS", t: 0.613, iou: 51.69, p: 11.47, c: "opt", dx: 26, dy: 4, a: "start", time: "0.61 s" },
+    { n: "ResFit", t: 502.5, iou: 70.08, p: 13.65, c: "opt", dx: -28, dy: 4, a: "end", time: "502.5 s" },
+    { n: "ASAP", t: 0.077, iou: 66.14, p: 4.43, c: "us", dx: 18, dy: 22, a: "start", time: "0.077 s" },
+    { n: "ASAP + OTR", t: 3.124, iou: 68.05, p: 4.43, c: "us", dx: 18, dy: -6, a: "start", time: "3.1 s" }
+  ];
+  pts.forEach(function (p) {
+    var r = Math.sqrt(p.p) * 6.2;
+    el("circle", { cx: X(p.t), cy: Y(p.iou), r: r, class: "pt " + p.c });
+    el("text", { x: X(p.t) + p.dx, y: Y(p.iou) + p.dy, "text-anchor": p.a, class: "lbl" }, p.n);
+    el("text", { x: X(p.t) + p.dx, y: Y(p.iou) + p.dy + 16, "text-anchor": p.a, class: "lbl2" },
+      p.iou.toFixed(1) + "% | " + p.time + " | " + p.p.toFixed(1) + " prims");
+  });
+
+  // Motion. Resting state is the final state, so a browser without these APIs shows the finished page.
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!calm && "IntersectionObserver" in window && Element.prototype.animate) {
+    var ease = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+    var once = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        once.unobserve(en.target);
+        if (en.target.classList.contains("bars")) {
+          Array.prototype.forEach.call(en.target.querySelectorAll(".bar-row"), function (row, i) {
+            var f = row.querySelector(".fill"), v = row.querySelector(".val");
+            var o = { duration: 900, delay: i * 90, easing: ease, fill: "backwards" };
+            f.animate([{ width: "0%" }, { width: f.style.width }], o);
+            v.animate([{ left: "0%", opacity: 0 }, { left: v.style.left, opacity: 1 }], o);
+          });
+        } else {
+          Array.prototype.forEach.call(en.target.querySelectorAll(".pt"), function (c, i) {
+            c.animate([{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }],
+              { duration: 700, delay: 150 + i * 160, easing: ease, fill: "backwards" });
+          });
+          Array.prototype.forEach.call(en.target.querySelectorAll(".lbl, .lbl2"), function (t, i) {
+            t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 500 + Math.floor(i / 2) * 160, fill: "backwards" });
+          });
+        }
+      });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0 });
+    Array.prototype.forEach.call(document.querySelectorAll(".bars"), function (b) { once.observe(b); });
+    once.observe(svg);
+
+    // Key numbers count up once on load.
+    Array.prototype.forEach.call(document.querySelectorAll(".fact .v[data-num]"), function (n) {
+      var target = parseFloat(n.getAttribute("data-num")), dp = parseInt(n.getAttribute("data-dp"), 10);
+      var suffix = n.getAttribute("data-suffix") || "", final = n.textContent, t0 = null, dur = 1300, wait = 450;
+      n.style.minWidth = n.offsetWidth + "px";
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.max(0, Math.min(1, (ts - t0 - wait) / dur));
+        var e = 1 - Math.pow(1 - p, 3);
+        if (p < 1) { n.textContent = (target * e).toFixed(dp) + suffix; requestAnimationFrame(step); }
+        else { n.textContent = final; }
+      }
+      requestAnimationFrame(step);
+    });
+
+    // Looping clips play only while on screen.
+    var vids = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { var p = en.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else { en.target.pause(); }
+      });
+    }, { threshold: 0.2 });
+    Array.prototype.forEach.call(document.querySelectorAll("video[loop]"), function (v) { vids.observe(v); });
+  }
+
+  var btn = document.getElementById("copy-bib");
+  btn.addEventListener("click", function () {
+    var txt = document.getElementById("bib-text").textContent;
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("bib-text"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { btn.textContent = "Copied"; }, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>

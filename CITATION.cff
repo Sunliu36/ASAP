@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "ASAP: High-Fidelity Amodal Shape Abstraction into Compact Primitive Representations from Single-View Point Clouds"
+type: software
+license: PolyForm-Noncommercial-1.0.0
+authors:
+  - family-names: Liu
+    given-names: Shao Yang
+    affiliation: National Tsing Hua University
+  - family-names: Chuang
+    given-names: TzuYu
+    affiliation: National Yang Ming Chiao Tung University
+  - family-names: Chang
+    given-names: Ching-Hsiang
+    affiliation: National Tsing Hua University
+  - family-names: Yang
+    given-names: YuanFu
+    affiliation: National Yang Ming Chiao Tung University
+  - family-names: Sun
+    given-names: Min
+    affiliation: National Tsing Hua University
+preferred-citation:
+  type: article
+  title: "ASAP: High-Fidelity Amodal Shape Abstraction into Compact Primitive Representations from Single-View Point Clouds"
+  year: 2026
+  authors:
+    - family-names: Liu
+      given-names: Shao Yang
+    - family-names: Chuang
+      given-names: TzuYu
+    - family-names: Chang
+      given-names: Ching-Hsiang
+    - family-names: Yang
+      given-names: YuanFu
+    - family-names: Sun
+      given-names: Min

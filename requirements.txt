@@ -1,0 +1,23 @@
+# Versions with which this code was run (Python 3.10, CUDA 12.8 build of PyTorch, NVIDIA RTX A6000 / RTX 3090).
+# PyTorch with CUDA: install the wheel matching your driver first, e.g.
+#   pip install torch==2.9.1 torchvision==0.24.1 --index-url https://download.pytorch.org/whl/cu128
+torch==2.9.1
+numpy==2.2.6
+scipy==1.15.3
+omegaconf==2.3.1
+PyYAML==6.0.3
+trimesh==5.1.1
+scikit-image==0.25.2
+pandas==2.3.3          # imported by the SuperFlex dataset module
+# (torch-geometric is imported lazily by an unused SuperFlex scene-dataset branch only; it is not required)
+ninja==1.13.2          # JIT build of the PVCNN kernels (optional: a PyTorch fallback is used without nvcc)
+# Completer (AdaPoinTr): needed for the full pipeline and for scripts/train_completer.py
+torchvision==0.24.1    # required by timm
+timm==1.0.30
+einops==0.8.2
+easydict==1.13
+matplotlib==3.10.9     # imported by PoinTr's utils/misc.py
+# Optional, faster CUDA kernels for the completer (PyTorch fallbacks are used otherwise):
+#   pointnet2_ops  (pip install wheel && pip install --no-build-isolation \
+#                   "git+https://github.com/erikwijmans/Pointnet2_PyTorch.git#subdirectory=pointnet2_ops_lib")
+#   chamfer        (cd third_party/PoinTr/extensions/chamfer_dist && python setup.py install)
